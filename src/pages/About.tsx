@@ -1,35 +1,35 @@
 import { motion } from 'framer-motion';
 import { MapPin, Target, Eye, Heart, Users } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { Card } from '../components/Card';
+import { Button } from '../components/Button';
 
 export const About = () => {
   const offices = [
-    { city: 'Hyderabad', country: 'India', type: 'Headquarters' },
-    { city: 'Bengaluru', country: 'India', type: 'Development Center' },
-    { city: 'Dubai', country: 'UAE', type: 'Middle East Hub' },
-    { city: 'London', country: 'UK', type: 'European Office' },
+    { city: 'Hyderabad', country: 'India', type: 'Headquarters', description: 'Main office and R&D center', hiring: true },
+    { city: 'Bangalore', country: 'India', type: 'Tech Hub', description: 'Innovation and development center', hiring: true },
+    { city: 'Pune', country: 'India', type: 'Operations', description: 'Project management and delivery', hiring: true },
+    { city: 'Mumbai', country: 'India', type: 'Business Development', description: 'Sales and partnerships', hiring: false },
   ];
 
   const team = [
     {
-      name: 'Rajesh Kumar',
-      role: 'Chief Executive Officer',
-      bio: 'Visionary leader with 15+ years driving digital transformation across global enterprises.',
+      name: 'Hemanth Reddy',
+      role: 'Full Stack Developer',
+      bio: 'Expert in React, Node.js, and cloud technologies. Passionate about building scalable systems.',
+      skills: ['React', 'Node.js', 'AWS', 'MongoDB'],
     },
     {
-      name: 'Priya Sharma',
-      role: 'Chief Technology Officer',
-      bio: 'Technology innovator specializing in AI/ML and cloud architecture solutions.',
+      name: 'Raviteja',
+      role: 'Backend Engineer',
+      bio: 'Specialized in microservices architecture and database optimization. 5+ years experience.',
+      skills: ['Python', 'Java', 'PostgreSQL', 'Kubernetes'],
     },
     {
-      name: 'Michael Chen',
-      role: 'VP of Engineering',
-      bio: 'Engineering excellence advocate with expertise in building high-performance teams.',
-    },
-    {
-      name: 'Sarah Williams',
-      role: 'Head of Design',
-      bio: 'Award-winning designer creating intuitive experiences that users love.',
+      name: 'Santhosh',
+      role: 'Frontend Developer',
+      bio: 'Creating beautiful, responsive user interfaces. Expert in modern frontend frameworks.',
+      skills: ['React', 'TypeScript', 'Tailwind', 'Next.js'],
     },
   ];
 
@@ -82,22 +82,26 @@ export const About = () => {
           className="mb-20"
         >
           <Card className="!bg-gradient-to-br from-blue-900/20 to-cyan-900/20">
-            <h2 className="text-3xl font-bold text-white mb-4">Our Story</h2>
+            <h2 className="text-3xl font-bold text-white mb-4">Our Story & Mission</h2>
             <div className="text-gray-300 leading-relaxed space-y-4">
               <p>
-                Founded in 2015, Code Techniques emerged from a simple yet powerful vision: to democratize
-                access to world-class technology solutions. What started as a small team of passionate
-                engineers in Hyderabad has grown into a global technology powerhouse serving clients across
+                Founded in 2015, Code Techniques emerged from a simple yet powerful vision: to build scalable,
+                intelligent systems that solve real-world problems. What started as a small team of passionate
+                engineers in Hyderabad has grown into a trusted technology partner serving clients across
                 40+ countries.
               </p>
               <p>
-                Over the past decade, we've delivered 280+ transformative projects, from AI-powered diagnostics
-                platforms to core banking system overhauls. Our success is built on a foundation of technical
-                excellence, unwavering client focus, and a culture of continuous innovation.
+                Over the past decade, we've delivered 280+ transformative projects, from AI-powered job matching
+                platforms to real-time financial dashboards handling millions of transactions. Our success is
+                built on a foundation of technical excellence, innovative solutions, and a commitment to
+                delivering measurable business impact.
+              </p>
+              <p className="text-blue-300 font-semibold text-lg">
+                Our mission is clear: To build scalable, intelligent systems that solve real-world problems.
               </p>
               <p>
-                Today, we're proud to be at the forefront of digital transformation, helping businesses of
-                all sizes harness the power of emerging technologies to achieve their most ambitious goals.
+                We believe in the power of technology to transform businesses and improve lives, and we're
+                dedicated to making that transformation accessible to organizations of all sizes.
               </p>
             </div>
           </Card>
@@ -137,36 +141,8 @@ export const About = () => {
           viewport={{ once: true }}
           className="mb-20"
         >
-          <h2 className="text-3xl font-bold text-white text-center mb-12">Global Presence</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {offices.map((office, index) => (
-              <motion.div
-                key={office.city}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-              >
-                <Card className="text-center">
-                  <MapPin className="w-8 h-8 text-blue-400 mb-3 mx-auto" />
-                  <h3 className="text-xl font-bold text-white mb-1">{office.city}</h3>
-                  <p className="text-gray-400 text-sm mb-2">{office.country}</p>
-                  <span className="inline-block px-3 py-1 bg-blue-500/20 text-blue-400 text-xs rounded-full">
-                    {office.type}
-                  </span>
-                </Card>
-              </motion.div>
-            ))}
-          </div>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-        >
-          <h2 className="text-3xl font-bold text-white text-center mb-12">Leadership Team</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <h2 className="text-3xl font-bold text-white text-center mb-12">Our Team</h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
             {team.map((member, index) => (
               <motion.div
                 key={member.name}
@@ -183,7 +159,56 @@ export const About = () => {
                   </div>
                   <h3 className="text-xl font-bold text-white mb-1">{member.name}</h3>
                   <p className="text-blue-400 text-sm mb-3">{member.role}</p>
-                  <p className="text-gray-400 text-sm">{member.bio}</p>
+                  <p className="text-gray-400 text-sm mb-4">{member.bio}</p>
+                  <div className="flex flex-wrap gap-2 justify-center">
+                    {member.skills.map((skill, idx) => (
+                      <span
+                        key={idx}
+                        className="px-2 py-1 bg-blue-500/10 text-blue-300 text-xs rounded"
+                      >
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
+                </Card>
+              </motion.div>
+            ))}
+          </div>
+          <div className="text-center">
+            <Link to="/careers">
+              <Button variant="primary">Join Our Team</Button>
+            </Link>
+          </div>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+        >
+          <h2 className="text-3xl font-bold text-white text-center mb-12">Our Locations</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {offices.map((office, index) => (
+              <motion.div
+                key={office.city}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.1 }}
+              >
+                <Card className="text-center h-full">
+                  <MapPin className="w-8 h-8 text-blue-400 mb-3 mx-auto" />
+                  <h3 className="text-xl font-bold text-white mb-1">{office.city}</h3>
+                  <p className="text-gray-400 text-sm mb-2">{office.country}</p>
+                  <span className="inline-block px-3 py-1 bg-blue-500/20 text-blue-400 text-xs rounded-full mb-2">
+                    {office.type}
+                  </span>
+                  <p className="text-gray-300 text-sm mt-2">{office.description}</p>
+                  {office.hiring && (
+                    <span className="inline-block px-3 py-1 bg-green-500/20 text-green-400 text-xs rounded-full mt-2">
+                      We're Hiring
+                    </span>
+                  )}
                 </Card>
               </motion.div>
             ))}

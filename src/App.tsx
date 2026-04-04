@@ -8,9 +8,11 @@ import { Home } from './pages/Home';
 import { Services } from './pages/Services';
 import { Products } from './pages/Products';
 import { Projects } from './pages/Projects';
+import { ProjectDetail } from './pages/ProjectDetail';
 import { About } from './pages/About';
 import { Careers } from './pages/Careers';
 import { Contact } from './pages/Contact';
+import { NotFound } from './pages/NotFound';
 
 import { AdminLogin } from './pages/AdminLogin';
 import { AdminDashboard } from './pages/AdminDashboard';
@@ -77,9 +79,11 @@ function App() {
                   <Route path="/services" element={<Services />} />
                   <Route path="/products" element={<Products />} />
                   <Route path="/projects" element={<Projects />} />
+                  <Route path="/projects/:id" element={<ProjectDetail />} />
                   <Route path="/about" element={<About />} />
                   <Route path="/careers" element={<Careers />} />
                   <Route path="/contact" element={<Contact />} />
+                  <Route path="*" element={<NotFound />} />
                 </Routes>
                 <Footer />
               </>

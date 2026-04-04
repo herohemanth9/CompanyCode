@@ -74,7 +74,7 @@ export const Footer = () => {
               </li>
               <li className="flex items-start space-x-2">
                 <MapPin className="w-4 h-4 mt-0.5 flex-shrink-0" />
-                <span>Hyderabad, Bengaluru, Dubai, London</span>
+                <span>Hyderabad, Bangalore, Pune, Mumbai</span>
               </li>
               <li className="flex items-start space-x-2">
                 <Phone className="w-4 h-4 mt-0.5 flex-shrink-0" />
@@ -85,7 +85,7 @@ export const Footer = () => {
         </div>
 
         <div className="border-t border-white/10 pt-8 text-center text-sm text-gray-400">
-          <p>&copy; {new Date().getFullYear()} Code Techniques - Technology Studio. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} Code Techniques. All rights reserved.</p>
         </div>
       </div>
     </footer>

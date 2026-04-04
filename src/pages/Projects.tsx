@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Loader2 } from 'lucide-react';
+import { Loader2, ArrowRight } from 'lucide-react';
 import { Card } from '../components/Card';
+import { Button } from '../components/Button';
 import { supabase } from '../lib/supabase';
 import { Database } from '../lib/database.types';
 
@@ -111,39 +113,52 @@ export const Projects = () => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.1 }}
               >
-                <Card className="h-full flex flex-col">
-                  {project.image_url && (
-                    <img
-                      src={project.image_url}
-                      alt={project.title}
-                      className="w-full h-48 object-cover rounded-lg mb-4"
-                    />
-                  )}
-                  <div className="flex items-center justify-between mb-3">
-                    <span className="px-3 py-1 bg-blue-500/20 text-blue-400 text-xs rounded-full">
-                      {project.category}
-                    </span>
-                    <span className="text-gray-500 text-sm">{project.year}</span>
-                  </div>
-                  <h3 className="text-2xl font-bold text-white mb-2">{project.title}</h3>
-                  <p className="text-gray-500 text-sm mb-3">{project.client}</p>
-                  <p className="text-gray-400 mb-4 flex-grow">{project.description}</p>
-                  <div className="bg-green-500/10 border border-green-500/20 rounded-lg p-3 mb-4">
-                    <p className="text-green-400 text-sm font-semibold">Results</p>
-                    <p className="text-gray-300 text-sm">{project.results}</p>
-                  </div>
-                  {Array.isArray(project.technologies) && project.technologies.length > 0 && (
-                    <div className="flex flex-wrap gap-2">
-                      {project.technologies.map((tech, idx) => (
-                        <span
-                          key={idx}
-                          className="px-2 py-1 bg-white/5 text-gray-400 text-xs rounded"
-                        >
-                          {String(tech)}
-                        </span>
-                      ))}
+                <Card className="h-full flex flex-col group cursor-pointer">
+                  <Link to={`/projects/${project.id}`} className="flex flex-col h-full">
+                    {project.image_url && (
+                      <div className="overflow-hidden rounded-lg mb-4">
+                        <img
+                          src={project.image_url}
+                          alt={project.title}
+                          className="w-full h-48 object-cover rounded-lg transition-transform duration-300 group-hover:scale-110"
+                        />
+                      </div>
+                    )}
+                    <div className="flex items-center justify-between mb-3">
+                      <span className="px-3 py-1 bg-blue-500/20 text-blue-400 text-xs rounded-full">
+                        {project.category}
+                      </span>
+                      <span className="text-gray-500 text-sm">{project.year}</span>
                     </div>
-                  )}
+                    <h3 className="text-2xl font-bold text-white mb-2 group-hover:text-blue-400 transition-colors">{project.title}</h3>
+                    <p className="text-gray-500 text-sm mb-3">{project.client}</p>
+                    <p className="text-gray-400 mb-4 flex-grow line-clamp-3">{project.description}</p>
+                    <div className="bg-green-500/10 border border-green-500/20 rounded-lg p-3 mb-4">
+                      <p className="text-green-400 text-sm font-semibold">Results</p>
+                      <p className="text-gray-300 text-sm line-clamp-2">{project.results}</p>
+                    </div>
+                    {Array.isArray(project.technologies) && project.technologies.length > 0 && (
+                      <div className="flex flex-wrap gap-2 mb-4">
+                        {project.technologies.slice(0, 4).map((tech, idx) => (
+                          <span
+                            key={idx}
+                            className="px-2 py-1 bg-white/5 text-gray-400 text-xs rounded"
+                          >
+                            {String(tech)}
+                          </span>
+                        ))}
+                        {project.technologies.length > 4 && (
+                          <span className="px-2 py-1 bg-white/5 text-gray-400 text-xs rounded">
+                            +{project.technologies.length - 4} more
+                          </span>
+                        )}
+                      </div>
+                    )}
+                    <Button variant="outline" className="w-full mt-auto">
+                      View Details
+                      <ArrowRight className="inline ml-2 w-4 h-4" />
+                    </Button>
+                  </Link>
                 </Card>
               </motion.div>
             ))}
