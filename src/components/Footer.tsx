@@ -3,9 +3,9 @@ import { Code2, Mail, MapPin, Phone, Linkedin, Twitter, Github } from 'lucide-re
 
 export const Footer = () => {
   return (
-    <footer className="bg-gray-900 border-t border-white/10 pt-16 pb-8">
+    <footer className="bg-gray-900 border-t border-white/10 pt-20 pb-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
           <div>
             <Link to="/" className="flex items-center space-x-2 mb-4">
               <Code2 className="w-8 h-8 text-blue-500" />
@@ -30,13 +30,13 @@ export const Footer = () => {
           </div>
 
           <div>
-            <h3 className="text-white font-semibold mb-4">Quick Links</h3>
-            <ul className="space-y-2">
+            <h3 className="text-white font-semibold mb-6">Quick Links</h3>
+            <ul className="space-y-3">
               {['Services', 'Products', 'Projects', 'About', 'Careers', 'Contact'].map((item) => (
                 <li key={item}>
                   <Link
                     to={`/${item.toLowerCase()}`}
-                    className="text-gray-400 hover:text-white transition-colors text-sm"
+                    className="text-gray-400 hover:text-blue-400 transition-colors duration-200 text-sm font-medium"
                   >
                     {item}
                   </Link>
@@ -46,45 +46,44 @@ export const Footer = () => {
           </div>
 
           <div>
-            <h3 className="text-white font-semibold mb-4">Services</h3>
-            <ul className="space-y-2 text-sm text-gray-400">
-              <li>Custom Software Development</li>
-              <li>Web & Mobile Apps</li>
-              <li>AI & ML Solutions</li>
-              <li>Cloud & DevOps</li>
-              <li>UI/UX Design</li>
-              <li>Cybersecurity</li>
+            <h3 className="text-white font-semibold mb-6">Services</h3>
+            <ul className="space-y-3 text-sm text-gray-400">
+              <li className="hover:text-blue-400 transition-colors duration-200 cursor-pointer">Custom Software Development</li>
+              <li className="hover:text-blue-400 transition-colors duration-200 cursor-pointer">Web & Mobile Apps</li>
+              <li className="hover:text-blue-400 transition-colors duration-200 cursor-pointer">AI & ML Solutions</li>
+              <li className="hover:text-blue-400 transition-colors duration-200 cursor-pointer">Cloud & DevOps</li>
+              <li className="hover:text-blue-400 transition-colors duration-200 cursor-pointer">UI/UX Design</li>
+              <li className="hover:text-blue-400 transition-colors duration-200 cursor-pointer">Cybersecurity</li>
             </ul>
           </div>
 
           <div>
-            <h3 className="text-white font-semibold mb-4">Contact</h3>
-            <ul className="space-y-3 text-sm text-gray-400">
-              <li className="flex items-start space-x-2">
-                <Mail className="w-4 h-4 mt-0.5 flex-shrink-0" />
+            <h3 className="text-white font-semibold mb-6">Contact</h3>
+            <ul className="space-y-4 text-sm text-gray-400">
+              <li className="flex items-start space-x-3">
+                <Mail className="w-5 h-5 mt-0.5 flex-shrink-0 text-blue-400" />
                 <div>
-                  <a href="mailto:hello@codetechniques.in" className="hover:text-white transition-colors">
+                  <a href="mailto:hello@codetechniques.in" className="hover:text-blue-400 transition-colors duration-200 block">
                     hello@codetechniques.in
                   </a>
-                  <br />
-                  <a href="mailto:careers@codetechniques.in" className="hover:text-white transition-colors">
+                  <a href="mailto:careers@codetechniques.in" className="hover:text-blue-400 transition-colors duration-200 block mt-1">
                     careers@codetechniques.in
                   </a>
                 </div>
               </li>
-              <li className="flex items-start space-x-2">
-                <MapPin className="w-4 h-4 mt-0.5 flex-shrink-0" />
+              <li className="flex items-start space-x-3">
+                <MapPin className="w-5 h-5 mt-0.5 flex-shrink-0 text-blue-400" />
                 <span>Hyderabad, Bangalore, Pune, Mumbai</span>
               </li>
-              <li className="flex items-start space-x-2">
-                <Phone className="w-4 h-4 mt-0.5 flex-shrink-0" />
+              <li className="flex items-start space-x-3">
+                <Phone className="w-5 h-5 mt-0.5 flex-shrink-0 text-blue-400" />
                 <span>+91 9876543210</span>
               </li>
             </ul>
           </div>
         </div>
 
-        <div className="border-t border-white/10 pt-8 text-center text-sm text-gray-400">
+        <div className="border-t border-white/10 pt-12 text-center text-sm text-gray-400">
           <p>&copy; {new Date().getFullYear()} Code Techniques. All rights reserved.</p>
         </div>
       </div>

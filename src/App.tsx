@@ -3,6 +3,8 @@ import { AuthProvider } from './contexts/AuthContext';
 import { ProtectedRoute } from './components/ProtectedRoute';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
+import { ScrollToTop } from './components/ScrollToTop';
+import { Chatbot } from './components/Chatbot';
 
 import { Home } from './pages/Home';
 import { Services } from './pages/Services';
@@ -24,6 +26,7 @@ import { AdminContacts } from './pages/AdminContacts';
 function App() {
   return (
     <Router>
+      <ScrollToTop />
       <AuthProvider>
         <Routes>
           <Route path="/admin/login" element={<AdminLogin />} />
@@ -74,6 +77,7 @@ function App() {
             element={
               <>
                 <Navbar />
+                <Chatbot />
                 <Routes>
                   <Route path="/" element={<Home />} />
                   <Route path="/services" element={<Services />} />
